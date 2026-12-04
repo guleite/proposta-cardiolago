@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cardiolago · Cardiologia no Lago Sul, Brasília</title>
+  <meta name="description" content="Cardiolago: consultas cardiológicas, check-up, Holter, MAPA, teste ergométrico, Doppler vascular e mais, no Lago Sul, Brasília. O cuidado que seu coração precisa, do jeito que você merece." />
+  <meta name="theme-color" content="#F7F2EC" />
+  <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Figtree:wght@300..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <svg class="preloader__ecg" viewBox="0 0 600 120" preserveAspectRatio="none">
+      <path d="M0 60 H200 L215 60 L225 40 L235 60 L250 60 L262 92 L280 8 L298 104 L312 60 L340 60 L352 48 L366 60 H600" />
+    </svg>
+    <img src="assets/img/logo-cardiolago.png" alt="" class="preloader__logo" />
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <a href="#topo" class="header__logo" aria-label="Cardiolago, início">
+      <img src="assets/img/logo-cardiolago.png" alt="Cardiolago" />
+    </a>
+    <nav class="header__nav" aria-label="Principal">
+      <a href="#momento">Seu momento</a>
+      <a href="#consultas">Consultas</a>
+      <a href="#exames">Exames</a>
+      <a href="#clinica">A clínica</a>
+      <a href="#equipe">Corpo clínico</a>
+      <a href="#visita">Visite</a>
+    </nav>
+    <div class="header__actions">
+      <a class="header__result" href="https://resultados.clinicacardiolago.com.br" target="_blank" rel="noopener">Resultados</a>
+      <button class="btn btn--crimson btn--sm" data-open-form>Agendar</button>
+      <button class="header__burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+    </div>
+    <svg class="header__progress" viewBox="0 0 1000 14" preserveAspectRatio="none" aria-hidden="true">
+      <path id="progressPath" d="M0 7 H120 L128 7 L133 2 L138 7 L146 7 L151 12 L157 0 L163 14 L168 7 L180 7 H380 L388 7 L393 2 L398 7 L406 7 L411 12 L417 0 L423 14 L428 7 L440 7 H640 L648 7 L653 2 L658 7 L666 7 L671 12 L677 0 L683 14 L688 7 L700 7 H880 L888 7 L893 2 L898 7 L906 7 L911 12 L917 0 L923 14 L928 7 L940 7 H1000" />
+    </svg>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#momento">Seu momento</a>
+    <a href="#consultas">Consultas</a>
+    <a href="#exames">Exames</a>
+    <a href="#pulso">Sinta seu pulso</a>
+    <a href="#clinica">A clínica</a>
+    <a href="#equipe">Corpo clínico</a>
+    <a href="#visita">Visite</a>
+    <a href="https://resultados.clinicacardiolago.com.br" target="_blank" rel="noopener">Resultados de exames ↗</a>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="topo">
+      <canvas class="hero__ecg" id="heroEcg" aria-hidden="true"></canvas>
+
+      <div class="hero__inner container">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="dot-live"></span> Cardiologia · Lago Sul, Brasília</p>
+          <h1 class="hero__title" data-split>
+            O cuidado que seu coração precisa, <em>do jeito que você merece.</em>
+          </h1>
+          <p class="hero__lead reveal">
+            Há mais de 10 anos unindo diagnóstico preciso, tecnologia cardiológica e um atendimento que olha para você por inteiro: consultas, check-ups e exames em um só endereço.
+          </p>
+          <div class="hero__ctas reveal">
+            <button class="btn btn--crimson" data-open-form>
+              Agendar pelo WhatsApp
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <a href="#exames" class="btn btn--ghost">Ver exames</a>
+          </div>
+          <ul class="hero__facts reveal">
+            <li><strong>+10</strong><span>anos de<br>cuidado</span></li>
+            <li><strong>17</strong><span>médicos no<br>corpo clínico</span></li>
+            <li><strong>Sáb.</strong><span>atendimento<br>até 12h</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="hero__arch">
+            <img src="assets/img/hero-coracao.jpg" alt="Profissional de saúde segurando um estetoscópio vermelho em formato de coração" />
+          </div>
+          <div class="monitor-card" aria-hidden="true">
+            <div class="monitor-card__top">
+              <span class="monitor-card__label"><span class="dot-live"></span>Ritmo sinusal</span>
+              <span class="monitor-card__bpm"><b id="heroBpm">72</b> bpm</span>
+            </div>
+            <canvas id="miniEcg" width="260" height="60"></canvas>
+          </div>
+          <div class="ribbon-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" /></defs>
+              <text><textPath href="#circ">cuidado · precisão · acolhimento · </textPath></text>
+            </svg>
+            <span class="ribbon-badge__heart">♥</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker__track">
+          <span>Holter 24h</span><i>✦</i><span>MAPA</span><i>✦</i><span>Teste Ergométrico</span><i>✦</i><span>Doppler Vascular</span><i>✦</i><span>Check-up Cardiológico</span><i>✦</i><span>Risco Cirúrgico</span><i>✦</i><span>Avaliação de Marcapasso</span><i>✦</i><span>Arritmias</span><i>✦</i><span>Exame do Sono Biologix</span><i>✦</i><span>Bioimpedância</span><i>✦</i>
+          <span>Holter 24h</span><i>✦</i><span>MAPA</span><i>✦</i><span>Teste Ergométrico</span><i>✦</i><span>Doppler Vascular</span><i>✦</i><span>Check-up Cardiológico</span><i>✦</i><span>Risco Cirúrgico</span><i>✦</i><span>Avaliação de Marcapasso</span><i>✦</i><span>Arritmias</span><i>✦</i><span>Exame do Sono Biologix</span><i>✦</i><span>Bioimpedância</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SEU MOMENTO (pathway) ============ -->
+    <section class="moment section" id="momento">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">01 — Seu momento</p>
+          <h2 data-split>Cada coração chega por um caminho. <em>Qual é o seu?</em></h2>
+          <p class="section-head__lead reveal">Escolha a frase que mais se parece com você e veja como a Cardiolago pode acompanhar essa fase.</p>
+        </header>
+
+        <div class="moment__grid">
+          <ol class="moment__list" role="tablist" aria-label="Escolha seu momento">
+            <li><button role="tab" aria-selected="true" data-moment="0"><span class="num">01</span><span class="txt">Quero cuidar antes que algo aconteça</span><span class="beat"></span></button></li>
+            <li><button role="tab" aria-selected="false" data-moment="1"><span class="num">02</span><span class="txt">Tenho sentido algo diferente no peito</span><span class="beat"></span></button></li>
+            <li><button role="tab" aria-selected="false" data-moment="2"><span class="num">03</span><span class="txt">Vou passar por uma cirurgia</span><span class="beat"></span></button></li>
+            <li><button role="tab" aria-selected="false" data-moment="3"><span class="num">04</span><span class="txt">Já trato o coração e preciso de acompanhamento</span><span class="beat"></span></button></li>
+          </ol>
+
+          <div class="moment__panel" role="tabpanel" aria-live="polite">
+            <div class="moment__media"><img id="momentImg" src="assets/img/corrida-estrada.jpg" alt="" /></div>
+            <div class="moment__body">
+              <p class="moment__kicker" id="momentKicker">Prevenção</p>
+              <h3 id="momentTitle">Check-up para viver com mais tranquilidade</h3>
+              <p id="momentText">Histórico familiar, pressão no limite, colesterol, rotina intensa ou início de atividade física: uma avaliação preventiva mapeia riscos cedo e transforma dados em um plano simples para o dia a dia.</p>
+              <ul class="chips" id="momentChips"></ul>
+              <button class="btn btn--ink" id="momentCta">Quero começar por aqui
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONSULTAS (hover reveal list) ============ -->
+    <section class="consults section" id="consultas">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">02 — Consultas</p>
+            <h2 data-split>Escuta atenta, <em>conduta precisa.</em></h2>
+          </div>
+          <p class="section-head__lead reveal">Consultas sem pressa, com tempo para entender sua história, seus exames e seus objetivos. Passe o cursor e conheça cada atendimento.</p>
+        </header>
+
+        <ul class="consult-list" id="consultList">
+          <li class="consult" data-img="assets/img/consulta-paciente.jpg">
+            <span class="consult__n">i.</span>
+            <h3>Consulta Cardiológica</h3>
+            <p>Avaliação clínica completa, revisão de exames e orientação personalizada para o seu coração.</p>
+            <button class="consult__go" data-open-form data-service="Consulta cardiológica" aria-label="Agendar consulta cardiológica">↗</button>
+          </li>
+          <li class="consult" data-img="assets/img/corrida-estrada.jpg">
+            <span class="consult__n">ii.</span>
+            <h3>Check-up Cardiológico</h3>
+            <p>Consulta e exames integrados no mesmo lugar para enxergar o risco cardiovascular com clareza.</p>
+            <button class="consult__go" data-open-form data-service="Check-up cardiológico" aria-label="Agendar check-up">↗</button>
+          </li>
+          <li class="consult" data-img="assets/img/monitores.jpg">
+            <span class="consult__n">iii.</span>
+            <h3>Avaliação de Arritmias</h3>
+            <p>Investigação de palpitações, batimentos irregulares, tonturas e desmaios, com o exame certo para cada caso.</p>
+            <button class="consult__go" data-open-form data-service="Avaliação de arritmias" aria-label="Agendar avaliação de arritmias">↗</button>
+          </li>
+          <li class="consult" data-img="assets/img/consulta-sorriso.jpg">
+            <span class="consult__n">iv.</span>
+            <h3>Avaliação de Marcapassos</h3>
+            <p>Acompanhamento periódico de quem usa marcapasso, com segurança e regularidade.</p>
+            <button class="consult__go" data-open-form data-service="Avaliação de marcapasso" aria-label="Agendar avaliação de marcapasso">↗</button>
+          </li>
+          <li class="consult" data-img="assets/img/medico-estetoscopio.jpg">
+            <span class="consult__n">v.</span>
+            <h3>Risco Cirúrgico Cardiológico</h3>
+            <p>Liberação cardiológica antes de cirurgias, com avaliação objetiva e relatório para a sua equipe cirúrgica.</p>
+            <button class="consult__go" data-open-form data-service="Risco cirúrgico" aria-label="Agendar risco cirúrgico">↗</button>
+          </li>
+          <li class="consult" data-img="assets/img/modelo-coracao.jpg">
+            <span class="consult__n">vi.</span>
+            <h3>Cardiologia Intervencionista</h3>
+            <p>Avaliação de casos que podem se beneficiar de procedimentos por cateter, com indicação cuidadosa.</p>
+            <button class="consult__go" data-open-form data-service="Cardiologia intervencionista" aria-label="Agendar cardiologia intervencionista">↗</button>
+          </li>
+          <li class="consult" data-img="assets/img/maos-acolhimento.jpg">
+            <span class="consult__n">vii.</span>
+            <h3>Consulta com Cirurgia Cardíaca</h3>
+            <p>Conversa com cirurgião cardiovascular para entender indicações, caminhos e próximos passos.</p>
+            <button class="consult__go" data-open-form data-service="Consulta com cirurgia cardíaca" aria-label="Agendar consulta com cirurgia cardíaca">↗</button>
+          </li>
+        </ul>
+      </div>
+      <div class="consult-float" id="consultFloat" aria-hidden="true"><img src="assets/img/consulta-paciente.jpg" alt="" /></div>
+    </section>
+
+    <!-- ============ EXAMES (laboratório do ritmo) ============ -->
+    <section class="exams section" id="exames">
+      <div class="container">
+        <header class="section-head section-head--light">
+          <p class="eyebrow">03 — Laboratório do ritmo</p>
+          <h2 data-split>Cada exame tem um traçado. <em>Nós sabemos ler todos.</em></h2>
+          <p class="section-head__lead reveal">Equipamentos com manutenção regular e em conformidade com normas ISO. Toque em um exame para saber como ele é feito e como se preparar.</p>
+        </header>
+
+        <div class="exam-grid" id="examGrid"></div>
+      </div>
+    </section>
+
+    <!-- Drawer de exame -->
+    <aside class="drawer" id="examDrawer" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer__backdrop" data-close-drawer></div>
+      <div class="drawer__panel">
+        <button class="drawer__close" data-close-drawer aria-label="Fechar">✕</button>
+        <p class="eyebrow" id="drawerKicker">Exame</p>
+        <h3 id="drawerTitle">Holter 24h</h3>
+        <canvas class="drawer__wave" id="drawerWave" width="560" height="120"></canvas>
+        <p class="drawer__lead" id="drawerLead"></p>
+        <dl class="drawer__facts" id="drawerFacts"></dl>
+        <p class="drawer__note">As orientações acima são gerais. A equipe confirma o preparo específico no momento do agendamento.</p>
+        <button class="btn btn--crimson" id="drawerCta">Agendar este exame</button>
+      </div>
+    </aside>
+
+    <!-- ============ SINTA SEU PULSO ============ -->
+    <section class="pulse section" id="pulso">
+      <div class="container pulse__grid">
+        <div class="pulse__text">
+          <p class="eyebrow">04 — Experiência</p>
+          <h2 data-split>Sinta seu pulso <em>por 15 segundos.</em></h2>
+          <p class="reveal">Apoie dois dedos na parte interna do punho, logo abaixo do polegar. A cada batida que sentir, toque no coração (ou aperte a barra de espaço). Vamos estimar seus batimentos por minuto.</p>
+          <ol class="pulse__steps reveal">
+            <li><span>1</span>Sente-se e respire com calma por um minuto.</li>
+            <li><span>2</span>Encontre o pulso no punho ou no pescoço.</li>
+            <li><span>3</span>Toque a cada batida, no mesmo ritmo.</li>
+          </ol>
+          <p class="pulse__disclaimer reveal">Ferramenta educativa. Não substitui avaliação médica. Em caso de dor no peito, falta de ar intensa ou desmaio, ligue <strong>192 (SAMU)</strong>.</p>
+        </div>
+
+        <div class="pulse__stage">
+          <div class="pulse__rings" id="pulseRings"></div>
+          <button class="pulse__btn" id="pulseBtn" aria-label="Toque a cada batida do seu pulso">
+            <svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 90 C 20 66 2 50 2 28 C 2 12 14 2 28 2 C 38 2 46 8 50 16 C 54 8 62 2 72 2 C 86 2 98 12 98 28 C 98 50 80 66 50 90 Z"/></svg>
+            <span class="pulse__value"><b id="pulseValue">--</b><small id="pulseUnit">toque para começar</small></span>
+          </button>
+          <canvas class="pulse__strip" id="pulseStrip" width="520" height="90" aria-hidden="true"></canvas>
+          <p class="pulse__result" id="pulseResult" aria-live="polite">Toque pelo menos 8 vezes para gerar uma estimativa.</p>
+          <div class="pulse__actions">
+            <button class="btn btn--ghost btn--sm" id="pulseReset">Recomeçar</button>
+            <button class="btn btn--crimson btn--sm" data-open-form data-service="Consulta cardiológica">Conversar com um cardiologista</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ A CLÍNICA (lago reflection) ============ -->
+    <section class="clinic" id="clinica">
+      <div class="clinic__lake" aria-hidden="true">
+        <img class="clinic__lake-img" src="assets/img/lago.jpg" alt="" />
+        <div class="clinic__lake-mirror"><img src="assets/img/lago.jpg" alt="" /></div>
+      </div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <filter id="ripple">
+          <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.008 0.06" numOctaves="2" seed="3" />
+          <feDisplacementMap in="SourceGraphic" scale="22" />
+        </filter>
+      </svg>
+
+      <div class="container clinic__content">
+        <div class="clinic__card">
+          <p class="eyebrow">05 — A clínica</p>
+          <h2 data-split>Nascemos no Lago Sul <em>para cuidar com calma.</em></h2>
+          <p class="reveal">Um endereço tranquilo, uma estrutura nova e acessível e uma equipe que conhece seu nome. Na Cardiolago, prevenção, diagnóstico e acompanhamento acontecem no mesmo lugar, sem pressa e sem desencontros.</p>
+          <div class="counters">
+            <div><b data-count="10" data-prefix="+">0</b><span>anos de experiência</span></div>
+            <div><b data-count="17">0</b><span>médicos no corpo clínico</span></div>
+            <div><b data-count="15" data-prefix="+">0</b><span>exames e consultas</span></div>
+            <div><b data-count="15" data-prefix="+">0</b><span>convênios aceitos</span></div>
+          </div>
+        </div>
+
+        <ul class="amenities">
+          <li class="reveal"><svg viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg><span>Recepção acolhedora e dois consultórios médicos</span></li>
+          <li class="reveal"><svg viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg><span>Salas dedicadas a exames cardiológicos</span></li>
+          <li class="reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Equipamentos com manutenção regular e normas ISO</span></li>
+          <li class="reveal"><svg viewBox="0 0 24 24"><path d="M5 17h14M7 17V9h7a3 3 0 0 1 0 6H7"/></svg><span>Estacionamento próximo</span></li>
+          <li class="reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 8v6h5l2 5M12 11H8"/><path d="M9 14a5 5 0 1 0 5 6"/></svg><span>Rampa de acessibilidade</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ MANIFESTO (gallery strip) ============ -->
+    <section class="manifesto section">
+      <div class="container manifesto__grid">
+        <figure class="manifesto__img manifesto__img--a parallax" data-speed="0.08"><img src="assets/img/maos-acolhimento.jpg" alt="Mãos entrelaçadas transmitindo acolhimento" loading="lazy" /></figure>
+        <blockquote class="manifesto__quote">
+          <p data-split>“Tratar o coração é, antes de tudo, <em>escutar uma pessoa.</em>”</p>
+          <footer class="reveal">Princípio de cuidado Cardiolago</footer>
+        </blockquote>
+        <figure class="manifesto__img manifesto__img--b parallax" data-speed="-0.06"><img src="assets/img/familia-por-do-sol.jpg" alt="Família caminhando na praia ao pôr do sol" loading="lazy" /></figure>
+      </div>
+    </section>
+
+    <!-- ============ EQUIPE ============ -->
+    <section class="team section" id="equipe">
+      <div class="container">
+        <header class="section-head section-head--split">
+          <div>
+            <p class="eyebrow">06 — Corpo clínico</p>
+            <h2 data-split>Dezessete médicos, <em>um só cuidado.</em></h2>
+          </div>
+          <p class="section-head__lead reveal">Profissionais com registro no CRM-DF e títulos de especialista (RQE), trabalhando de forma integrada para que cada decisão sobre o seu coração seja compartilhada.</p>
+        </header>
+        <ul class="team-list" id="teamList"></ul>
+      </div>
+    </section>
+
+    <!-- ============ CONVÊNIOS ============ -->
+    <section class="plans">
+      <p class="plans__label">Convênios atendidos</p>
+      <div class="plans__marquee">
+        <div class="plans__track" id="plansTrack"></div>
+      </div>
+      <p class="plans__note">Também atendemos particular. Confirme a cobertura do seu plano pelo WhatsApp.</p>
+    </section>
+
+    <!-- ============ VISITA ============ -->
+    <section class="visit section" id="visita">
+      <div class="container visit__grid">
+        <div class="visit__info">
+          <p class="eyebrow">07 — Visite</p>
+          <h2 data-split>Estamos no <em>Lago Sul.</em></h2>
+          <address class="reveal">SHIS QI 7, Conjunto 10, Bloco F, Parte A, Térreo<br />Lago Sul, Brasília-DF · CEP 71615-570</address>
+
+          <div class="status reveal" id="openStatus"><span class="status__dot"></span><span class="status__txt">Verificando horário…</span></div>
+
+          <table class="hours reveal" aria-label="Horário de funcionamento">
+            <tr data-days="1,2,3,4,5"><th>Segunda a sexta</th><td>08h às 18h</td></tr>
+            <tr data-days="6"><th>Sábado</th><td>08h às 12h</td></tr>
+            <tr data-days="0"><th>Domingo</th><td>Fechado</td></tr>
+          </table>
+
+          <div class="contacts reveal">
+            <a href="tel:+556140425400">(61) 4042-5400</a>
+            <a href="tel:+556132134805">(61) 3213-4805</a>
+            <a href="tel:+556130202310">(61) 3020-2310</a>
+            <a href="mailto:comercial@cardiolago.com.br">comercial@cardiolago.com.br</a>
+          </div>
+          <div class="visit__ctas reveal">
+            <a class="btn btn--ink" href="https://www.google.com/maps/search/?api=1&query=SHIS+QI+7+Conjunto+10+Bloco+F+Lago+Sul+Brasilia" target="_blank" rel="noopener">Como chegar</a>
+            <button class="btn btn--ghost" data-open-form>Agendar visita</button>
+          </div>
+        </div>
+        <div class="visit__map reveal">
+          <iframe title="Mapa da Cardiolago no Lago Sul" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=SHIS+QI+7+Conjunto+10+Bloco+F+Lago+Sul+Brasilia+DF&output=embed"></iframe>
+          <div class="visit__pin"><span></span>Cardiolago</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq section" id="duvidas">
+      <div class="container faq__grid">
+        <header class="section-head">
+          <p class="eyebrow">08 — Dúvidas</p>
+          <h2 data-split>Antes de você <em>perguntar.</em></h2>
+          <p class="section-head__lead reveal">Não encontrou sua resposta? Fale com a recepção pelo WhatsApp.</p>
+          <button class="btn btn--crimson reveal" data-open-form>Falar com a recepção</button>
+        </header>
+        <div class="faq__list">
+          <details class="reveal"><summary>Preciso de pedido médico para fazer exames?</summary><p>Para a maioria dos exames cardiológicos, sim, principalmente se você for utilizar convênio. Se ainda não tem pedido, agende uma consulta: o cardiologista avalia e indica os exames adequados.</p></details>
+          <details class="reveal"><summary>Quais convênios são aceitos?</summary><p>Atendemos diversos planos, como Bradesco, Unimed Nacional, CASSI, GEAP, BRB Saúde, MedSênior, ASSEFAZ, entre outros, e também particular. A cobertura varia por procedimento, por isso confirmamos tudo no agendamento.</p></details>
+          <details class="reveal"><summary>Como me preparo para o teste ergométrico?</summary><p>Em geral: roupa confortável, tênis, refeição leve cerca de duas horas antes e evitar café ou cigarro antes do exame. Algumas medicações podem precisar de ajuste, sempre com orientação do seu médico.</p></details>
+          <details class="reveal"><summary>Posso tomar banho usando o Holter ou o MAPA?</summary><p>Não. Os aparelhos não podem ser molhados. Por isso orientamos tomar banho antes da instalação e manter a rotina normal durante o registro, anotando sintomas e atividades.</p></details>
+          <details class="reveal"><summary>Onde vejo o resultado dos meus exames?</summary><p>No portal de resultados da Cardiolago, com o login informado na recepção. <a href="https://resultados.clinicacardiolago.com.br" target="_blank" rel="noopener">Acessar resultados ↗</a></p></details>
+          <details class="reveal"><summary>Vocês atendem aos sábados?</summary><p>Sim, aos sábados das 8h às 12h. De segunda a sexta, das 8h às 18h.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <p class="footer__big" data-split>Seu coração merece <em>essa conversa.</em></p>
+        <button class="btn btn--light" data-open-form>Agendar agora
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <svg class="footer__ecg" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 H420 L432 40 L440 26 L448 40 L462 40 L470 62 L486 4 L502 76 L514 40 L540 40 L552 30 L566 40 H1200"/></svg>
+      <div class="footer__cols">
+        <div>
+          <img src="assets/img/logo-cardiolago-branco.png" alt="Cardiolago" class="footer__logo" />
+        </div>
+        <div>
+          <h4>Endereço</h4>
+          <p>SHIS QI 7, Conj. 10, Bloco F, Parte A, Térreo<br />Lago Sul, Brasília-DF</p>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <p><a href="tel:+556140425400">(61) 4042-5400</a><br /><a href="https://wa.me/5561983352220" target="_blank" rel="noopener">WhatsApp (61) 98335-2220</a><br /><a href="mailto:comercial@cardiolago.com.br">comercial@cardiolago.com.br</a></p>
+        </div>
+        <div>
+          <h4>Horário</h4>
+          <p>Seg. a sex. · 08h às 18h<br />Sábado · 08h às 12h</p>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© <span id="year">2026</span> Cardiolago · Todos os direitos reservados</span>
+        <span>Proposta de site · Concept Agência</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ WHATSAPP FLOAT ============ -->
+  <button class="wa-float" data-open-form aria-label="Agendar pelo WhatsApp">
+    <span class="wa-float__ring"></span><span class="wa-float__ring wa-float__ring--2"></span>
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.6c0 2.3.6 4.4 1.7 6.3L3.3 28.7l7-1.8c1.8 1 3.8 1.5 5.9 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3zm0 23.2c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.1 1.1 1.1-4-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.6 0-5.8 4.7-10.5 10.6-10.5 5.8 0 10.5 4.7 10.5 10.5S21.8 26.2 16 26.2zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.4 1.4 3.6c.2.2 2.4 3.7 5.9 5.2.8.4 1.5.6 2 .7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+    <span class="wa-float__label">Agende pelo WhatsApp</span>
+  </button>
+
+  <!-- ============ FORMULÁRIO MODAL ============ -->
+  <div class="qform" id="qform" aria-hidden="true">
+    <div class="qform__backdrop" data-close-form></div>
+    <div class="qform__dialog" role="dialog" aria-modal="true" aria-labelledby="qformTitle">
+      <aside class="qform__side">
+        <img src="assets/img/logo-cardiolago-branco.png" alt="Cardiolago" class="qform__logo" />
+        <div class="qform__heart" aria-hidden="true">
+          <svg viewBox="0 0 100 92"><path d="M50 90 C 20 66 2 50 2 28 C 2 12 14 2 28 2 C 38 2 46 8 50 16 C 54 8 62 2 72 2 C 86 2 98 12 98 28 C 98 50 80 66 50 90 Z"/></svg>
+        </div>
+        <p class="qform__side-title" id="qformTitle">Seu agendamento,<br /><em>no seu ritmo.</em></p>
+        <p class="qform__side-text">Responda em menos de um minuto. Encaminhamos tudo organizado para a recepção pelo WhatsApp.</p>
+        <div class="qform__ecg" aria-hidden="true">
+          <svg viewBox="0 0 300 50" preserveAspectRatio="none"><path class="qform__ecg-base" d="M0 25 H300"/><path class="qform__ecg-live" id="qformEcg" d=""/></svg>
+          <span class="qform__step-count"><b id="qStepNow">1</b> / <span id="qStepTotal">6</span></span>
+        </div>
+      </aside>
+
+      <div class="qform__main">
+        <button class="qform__close" data-close-form aria-label="Fechar formulário">✕</button>
+
+        <form id="qformForm" novalidate>
+          <!-- STEP 1 -->
+          <fieldset class="qstep is-active" data-step="1">
+            <legend>Para começar, <em>como podemos te chamar?</em></legend>
+            <label class="field">
+              <input type="text" id="fName" name="nome" autocomplete="given-name" placeholder=" " required />
+              <span>Seu nome</span>
+            </label>
+            <p class="qstep__hint">Usamos seu nome apenas para personalizar o atendimento.</p>
+            <ul class="trust">
+              <li><b>1 minuto</b>Poucas perguntas rápidas, sem cadastro.</li>
+              <li><b>Direto ao ponto</b>A recepção já recebe tudo organizado.</li>
+              <li><b>Sigilo</b>Suas respostas vão apenas para a Cardiolago.</li>
+            </ul>
+          </fieldset>
+
+          <!-- STEP 2 -->
+          <fieldset class="qstep" data-step="2">
+            <legend><span class="hi-name"></span>o que você <em>procura hoje?</em></legend>
+            <div class="options options--cards" data-name="servico">
+              <button type="button" data-value="Consulta cardiológica"><i>♥</i>Consulta cardiológica</button>
+              <button type="button" data-value="Check-up cardiológico"><i>✓</i>Check-up preventivo</button>
+              <button type="button" data-value="Exame"><i>∿</i>Fazer um exame</button>
+              <button type="button" data-value="Risco cirúrgico"><i>✚</i>Risco cirúrgico</button>
+              <button type="button" data-value="Arritmia ou marcapasso"><i>⌁</i>Arritmia ou marcapasso</button>
+              <button type="button" data-value="Cirurgia cardíaca / intervencionista"><i>◎</i>Cirurgia ou intervenção</button>
+            </div>
+          </fieldset>
+
+          <!-- STEP 3 (exames, condicional) -->
+          <fieldset class="qstep" data-step="3" data-conditional="exam">
+            <legend>Quais <em>exames</em> você precisa?</legend>
+            <p class="qstep__hint">Pode marcar mais de um.</p>
+            <div class="options options--chips" data-name="exames" data-multi>
+              <button type="button" data-value="Holter 24h">Holter 24h</button>
+              <button type="button" data-value="MAPA">MAPA</button>
+              <button type="button" data-value="Teste ergométrico">Teste ergométrico</button>
+              <button type="button" data-value="Doppler de membros superiores">Doppler membros superiores</button>
+              <button type="button" data-value="Doppler de membros inferiores">Doppler membros inferiores</button>
+              <button type="button" data-value="Doppler de aorta">Doppler de aorta</button>
+              <button type="button" data-value="Exame do sono Biologix">Exame do sono Biologix</button>
+              <button type="button" data-value="Bioimpedância">Bioimpedância</button>
+              <button type="button" data-value="Ainda não sei">Ainda não sei</button>
+            </div>
+            <label class="toggle">
+              <input type="checkbox" id="fPedido" />
+              <span class="toggle__ui"></span>
+              Já tenho pedido médico
+            </label>
+          </fieldset>
+
+          <!-- STEP 4 -->
+          <fieldset class="qstep" data-step="4">
+            <legend>O que te trouxe <em>até aqui?</em></legend>
+            <div class="options options--list" data-name="motivo">
+              <button type="button" data-value="Prevenção / rotina"><span>Prevenção e rotina</span><small>Quero me cuidar antes que algo aconteça</small></button>
+              <button type="button" data-value="Sintomas"><span>Estou com sintomas</span><small>Palpitação, cansaço, falta de ar, tontura…</small></button>
+              <button type="button" data-value="Pressão alta / colesterol"><span>Pressão ou colesterol</span><small>Valores alterados ou em tratamento</small></button>
+              <button type="button" data-value="Indicação de outro médico"><span>Indicação médica</span><small>Outro profissional me encaminhou</small></button>
+              <button type="button" data-value="Acompanhamento"><span>Acompanhamento</span><small>Já trato o coração e preciso de retorno</small></button>
+            </div>
+            <div class="alert" id="symptomAlert" hidden>
+              <strong>Dor forte no peito agora?</strong> Não espere o agendamento: ligue <a href="tel:192">192 (SAMU)</a> ou procure o pronto-socorro mais próximo.
+            </div>
+          </fieldset>
+
+          <!-- STEP 5 -->
+          <fieldset class="qstep" data-step="5">
+            <legend>Como será o <em>atendimento?</em></legend>
+            <div class="options options--duo" data-name="pagamento">
+              <button type="button" data-value="Convênio"><b>Convênio</b><small>Uso meu plano de saúde</small></button>
+              <button type="button" data-value="Particular"><b>Particular</b><small>Pagamento direto</small></button>
+            </div>
+            <label class="field field--select" id="planField" hidden>
+              <select id="fPlano">
+                <option value="" selected disabled>Selecione seu convênio</option>
+              </select>
+              <span>Qual convênio?</span>
+            </label>
+          </fieldset>
+
+          <!-- STEP 6 -->
+          <fieldset class="qstep" data-step="6">
+            <legend>Quase lá. <em>Quando fica melhor?</em></legend>
+            <div class="options options--chips" data-name="periodo">
+              <button type="button" data-value="Manhã">Manhã</button>
+              <button type="button" data-value="Tarde">Tarde</button>
+              <button type="button" data-value="Sábado de manhã">Sábado de manhã</button>
+              <button type="button" data-value="Primeiro horário disponível">O quanto antes</button>
+            </div>
+            <label class="field">
+              <input type="tel" id="fPhone" name="telefone" autocomplete="tel-national" inputmode="numeric" placeholder=" " />
+              <span>Seu WhatsApp com DDD</span>
+            </label>
+            <div class="summary" id="summary"></div>
+          </fieldset>
+
+          <!-- SUCCESS -->
+          <div class="qsuccess" id="qsuccess" hidden>
+            <div class="qsuccess__icon">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <circle class="qs-circle" cx="60" cy="60" r="52" />
+                <path class="qs-check" d="M38 62 L54 77 L84 45" />
+              </svg>
+            </div>
+            <h3>Tudo certo, <span id="sName"></span>!</h3>
+            <p>Sua solicitação foi organizada e enviada para o WhatsApp da Cardiolago. Se a conversa não abriu, toque no botão abaixo. Nossa recepção responde em horário comercial.</p>
+            <div class="qsuccess__actions">
+              <a class="btn btn--wa" id="waAgain" href="#" target="_blank" rel="noopener">
+                <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.4 8.6 3.4 15.6c0 2.3.6 4.4 1.7 6.3L3.3 28.7l7-1.8c1.8 1 3.8 1.5 5.9 1.5 7 0 12.6-5.6 12.6-12.6S23 3 16 3z"/></svg>
+                Ir para o WhatsApp
+              </a>
+              <button type="button" class="btn btn--ghost" id="qRestart">Refazer formulário</button>
+            </div>
+          </div>
+
+          <div class="qform__nav" id="qnav">
+            <button type="button" class="qbtn-back" id="qBack">← Voltar</button>
+            <p class="qform__error" id="qError" aria-live="assertive"></p>
+            <button type="button" class="btn btn--crimson" id="qNext">Continuar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
