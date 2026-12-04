@@ -325,8 +325,8 @@
       } else {
         ctx.strokeStyle = this.color; ctx.lineWidth = 1.6 * DPR; ctx.lineJoin = "round"; ctx.stroke();
         if (this.type === "sleep") {
-          ctx.fillStyle = "rgba(255,255,255,.45)"; ctx.font = `${10 * DPR}px Figtree, sans-serif`;
-          ctx.fillText("SpO₂", 4 * DPR, 12 * DPR);
+          ctx.fillStyle = "rgba(255,255,255,.45)"; ctx.font = `${(innerWidth < 600 ? 18 : 10) * DPR}px Figtree, sans-serif`;
+          ctx.fillText("SpO₂", 4 * DPR, (innerWidth < 600 ? 18 : 12) * DPR);
         }
       }
     }

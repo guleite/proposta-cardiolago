@@ -185,11 +185,11 @@ h2 em, h1 em { color: var(--crimson); }
 
 .hero__visual { position: relative; justify-self: end; width: min(440px, 100%); }
 .hero__arch {
-  aspect-ratio: 4 / 5.2; border-radius: 999px 999px 26px 26px; overflow: hidden; position: relative;
+  aspect-ratio: 4 / 5.2; border-radius: 26px; overflow: hidden; position: relative;
   box-shadow: 0 40px 80px -40px rgba(110, 11, 27, .45);
-  clip-path: inset(100% 0 0 0 round 999px 999px 26px 26px); transition: clip-path 1.6s var(--ease) .3s;
+  clip-path: inset(100% 0 0 0 round 26px); transition: clip-path 1.6s var(--ease) .3s;
 }
-.is-loaded .hero__arch { clip-path: inset(0 0 0 0 round 999px 999px 26px 26px); }
+.is-loaded .hero__arch { clip-path: inset(0 0 0 0 round 26px); }
 .hero__arch img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.15); transition: transform 2.4s var(--ease) .3s; }
 .is-loaded .hero__arch img { transform: scale(1.02); }
 .hero__arch::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(28, 20, 22, .35)); }
@@ -275,7 +275,7 @@ h2 em, h1 em { color: var(--crimson); }
 .consult__go { width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; font-size: 1.1rem; transition: background .4s, color .4s, transform .5s var(--ease), border-color .4s; }
 .consult:hover .consult__go { background: var(--crimson); color: #fff; border-color: var(--crimson); transform: rotate(45deg); }
 .consult-float {
-  position: fixed; left: 0; top: 0; width: 280px; height: 340px; border-radius: 160px 160px 18px 18px; overflow: hidden; pointer-events: none; z-index: 60;
+  position: fixed; left: 0; top: 0; width: 280px; height: 340px; border-radius: 18px; overflow: hidden; pointer-events: none; z-index: 60;
   opacity: 0; transform: translate(-50%, -50%) scale(.7) rotate(-6deg); transition: opacity .4s var(--ease), transform .55s var(--ease);
   box-shadow: 0 40px 70px -30px rgba(28, 20, 22, .5);
 }
@@ -396,7 +396,7 @@ h2 em, h1 em { color: var(--crimson); }
 .manifesto__grid { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: clamp(20px, 4vw, 60px); align-items: center; }
 .manifesto__img { margin: 0; border-radius: var(--r); overflow: hidden; }
 .manifesto__img img { width: 100%; height: 100%; object-fit: cover; }
-.manifesto__img--a { aspect-ratio: 3 / 4; border-radius: 999px 999px var(--r) var(--r); }
+.manifesto__img--a { aspect-ratio: 3 / 4; }
 .manifesto__img--b { aspect-ratio: 4 / 5; margin-top: 120px; }
 .manifesto__quote { margin: 0; text-align: center; }
 .manifesto__quote p { font-family: var(--serif); font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.2; }
@@ -703,4 +703,143 @@ h2 em, h1 em { color: var(--crimson); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   [data-split] .w > span, .reveal { transform: none; opacity: 1; }
+}
+
+/* =========================================================
+   CELULAR — tudo centralizado, fonte mínima de 18px
+   ========================================================= */
+@media (max-width: 600px) {
+  body { font-size: 18px; line-height: 1.6; }
+
+  /* --- fonte mínima 18px --- */
+  .eyebrow, .btn, .btn--sm, .mobile-menu a:last-child,
+  .hero__lead, .hero__facts span, .monitor-card__top, .monitor-card__bpm,
+  .moment__list .num, .moment__list .txt, .moment__kicker, .chips li, .moment__body p,
+  .consult__n, .consult p, .section-head__lead,
+  .exam__top, .exam p, .exam__more,
+  .drawer__lead, .drawer__facts dt, .drawer__facts dd, .drawer__note,
+  .pulse__text > p, .pulse__steps li, .pulse__steps span, .pulse__disclaimer, .pulse__value small, .pulse__result,
+  .clinic__card > p, .counters span, .amenities li,
+  .manifesto__quote footer, .doc__reg, .doc__mono, .plans__label, .plans__note,
+  .visit address, .status, .hours, .contacts, .visit__pin,
+  .faq details p, .footer h4, .footer p, .footer__bottom,
+  .qform__step-count, .qstep__hint, .field span, .field select, .field input,
+  .field input:focus + span, .field input:not(:placeholder-shown) + span, .field--select span,
+  .options--cards button, .options--chips button, .options--list span, .options--list small, .options--duo small,
+  .toggle, .alert, .summary, .qbtn-back, .qform__error, .qsuccess p, .trust li, .trust b,
+  .ticker span, .ticker i, .consult__go, .plans__track span, .doc__name, .drawer__close, .qform__close, .options--cards i, .faq summary::after { font-size: 18px !important; }
+  .doc__name { font-size: 19px !important; }
+  .eyebrow, .moment__kicker, .exam__top, .drawer__facts dt, .plans__label, .footer h4,
+  .manifesto__quote footer, .field input:focus + span, .field input:not(:placeholder-shown) + span, .field--select span { letter-spacing: .06em; }
+  .ribbon-badge { display: none; }
+  .field input, .field select { font-size: 20px !important; }
+
+  /* --- centralização geral --- */
+  main, .footer, .mobile-menu, .drawer__panel, .qform__main { text-align: center; }
+  .section-head, .section-head--split { max-width: none; text-align: center; }
+  .section-head__lead { margin-left: auto; margin-right: auto; }
+  .eyebrow { display: block; text-align: center; }
+  .eyebrow .dot-live { margin-right: 10px; vertical-align: middle; }
+  .hero__facts li { align-items: baseline; }
+
+  /* menu */
+  .mobile-menu { align-items: center; }
+
+  /* hero */
+  .hero__lead { margin-left: auto; margin-right: auto; }
+  .hero__title { margin-inline: auto; }
+  .hero__ctas { justify-content: center; flex-direction: column; align-items: center; }
+  .hero__facts { flex-direction: column; margin-inline: auto; max-width: 340px; }
+  .hero__facts li { flex-direction: row; justify-content: center; gap: 10px; padding: 14px 0 !important; border-left: 0 !important; border-bottom: 1px solid var(--line); }
+  .hero__facts span br { display: none; }
+  .hero__visual { width: min(360px, 92%); }
+  .monitor-card { left: 50%; margin-left: -135px; width: 270px; bottom: -30px; }
+  .hero__inner { padding-bottom: 80px; }
+
+  /* momento */
+  .moment__list button { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 22px 8px; }
+  .moment__list button[aria-selected="true"] { padding-left: 8px; }
+  .moment__list .beat { width: 60px; }
+  .moment__panel { grid-template-rows: 220px 1fr; }
+  .moment__body { align-items: center; padding: 28px 22px 32px; }
+  .moment__body .btn { align-self: center; }
+  .chips { justify-content: center; }
+
+  /* consultas */
+  .consult { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; padding: 30px 0; }
+  .consult:hover h3 { transform: none; }
+  .consult::before { inset: 0 -12px; }
+
+  /* exames */
+  .exam { align-items: center; text-align: center; }
+  .exam__top { width: 100%; justify-content: center; gap: 14px; }
+  .drawer__panel { align-items: center; }
+  .drawer__panel .btn { align-self: center; }
+  .drawer__facts { width: 100%; }
+
+  /* pulso */
+  .pulse__steps { justify-items: center; }
+  .pulse__steps li { flex-direction: column; gap: 8px; }
+  .pulse__steps span { width: 36px; height: 36px; }
+  .pulse__text > p { margin-left: auto; margin-right: auto; }
+  .pulse__disclaimer { border-left: 0; border-top: 2px solid var(--crimson); border-radius: 0 0 12px 12px; }
+  .pulse__value small { max-width: 130px; font-size: 18px !important; letter-spacing: .02em; text-transform: none; }
+
+  /* clínica */
+  .clinic__card > p { margin-left: auto; margin-right: auto; }
+  .clinic__lake::after { background: rgba(14, 18, 24, .62); }
+  .counters div, .counters div + div { padding: 20px 8px 0; }
+  .amenities li { flex-direction: column; text-align: center; gap: 8px; }
+
+  /* manifesto */
+  .manifesto__img--b { max-width: 340px; margin-inline: auto; }
+
+  /* equipe */
+  .doc { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 0; }
+  .doc__mono { width: 48px; height: 48px; }
+  .doc__reg { text-align: center; margin-top: 0; }
+
+  /* convênios */
+  .plans { padding-inline: 18px; }
+
+  /* visita */
+  .hours { margin-inline: auto; }
+  .hours tr { display: flex; flex-direction: column; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .hours th, .hours td { border: 0; padding: 2px 0; text-align: center; }
+  .contacts { justify-content: center; flex-direction: column; align-items: center; }
+  .visit__ctas { justify-content: center; }
+  .visit__map { min-height: 340px; }
+
+  /* dúvidas */
+  .faq .section-head .btn { margin-inline: auto; }
+  .faq summary { padding: 22px 44px; }
+  .faq details p { padding: 0 6px 24px; }
+
+  /* rodapé */
+  .footer__top { flex-direction: column; align-items: center; text-align: center; }
+  .footer .footer__big { margin-inline: auto; font-size: 34px !important; line-height: 1.1; }
+  .footer__logo { margin-inline: auto; }
+  .footer__bottom { justify-content: center; text-align: center; }
+
+  /* formulário */
+  .qstep legend { max-width: 100%; text-align: center; margin-inline: auto; }
+  .field input, .field select { text-align: center; text-align-last: center; }
+  .field span { left: 0; right: 0; text-align: center; }
+  .field select { background-position: right 4px center; padding-inline: 24px; }
+  .options--cards button { align-items: center; text-align: center; }
+  .options--chips { justify-content: center; }
+  .options--list button, .options--duo button { align-items: center; text-align: center; }
+  .toggle { display: flex; justify-content: center; }
+  .summary { justify-items: center; text-align: center; }
+  .qform__nav { flex-wrap: wrap; justify-content: space-between; }
+  .qform__error { order: -1; flex-basis: 100%; text-align: center; }
+  .qform__side { justify-content: center; }
+  .qform__logo { margin-inline: auto; }
+  .qform__dialog { display: flex; flex-direction: column; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .qform__side { flex: none; }
+  .qform__main { flex: 1 0 auto; overflow: visible; display: flex; flex-direction: column; }
+  #qformForm { min-height: auto; }
+  .qstep { overflow: visible; flex: 1 0 auto; }
+  .qform__nav { position: sticky; bottom: 0; background: var(--paper); padding-bottom: 14px; z-index: 2; }
+  .trust li { text-align: center; }
 }
